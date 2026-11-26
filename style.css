@@ -1,0 +1,540 @@
+/* Основні кольори та налаштування */
+:root {
+    --background: #101116;
+    --surface: #191b23;
+    --text: #f5f5f7;
+    --muted: #b9bbc7;
+    --accent: #ff7588;
+    --button: #b51f38;
+    --border: #363945;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+.container {
+    width: 90%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h2 {
+    margin-bottom: 28px;
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+h3 {
+    margin-bottom: 10px;
+    font-size: 23px;
+}
+
+p {
+    margin-bottom: 18px;
+}
+
+a {
+    color: var(--accent);
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: #ffffff;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Виділення елементів під час навігації клавіатурою */
+a:focus-visible {
+    outline: 3px solid #ffd166;
+    outline-offset: 5px;
+}
+
+/* Посилання для швидкого переходу до вмісту */
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    padding: 12px 18px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #111111;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.skip-link:hover {
+    color: #111111;
+}
+
+/* Верхнє меню */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #13141b;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    min-height: 80px;
+}
+
+.logo {
+    flex-shrink: 0;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background-color: var(--accent);
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    display: inline-block;
+    padding: 8px 0;
+    color: var(--muted);
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+    color: var(--accent);
+}
+
+/* Головний екран */
+.hero {
+    padding: 110px 0 120px;
+    border-bottom: 1px solid var(--border);
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(181, 31, 56, 0.24),
+            transparent 45%
+        ),
+        linear-gradient(135deg, #171923, #101116);
+}
+
+.eyebrow {
+    margin-bottom: 16px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin-bottom: 24px;
+    font-size: clamp(52px, 9vw, 108px);
+    letter-spacing: -3px;
+}
+
+.hero-description {
+    max-width: 650px;
+    margin-bottom: 32px;
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Кнопки-посилання */
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: var(--button);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+    background-color: #cf2844;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    border-color: #686b7b;
+    background-color: transparent;
+}
+
+.button-outline:hover {
+    background-color: #2b2e3b;
+}
+
+/* Основні розділи */
+.section {
+    padding: 80px 0;
+}
+
+.section-dark {
+    background-color: #14161e;
+}
+
+.about-text {
+    max-width: 850px;
+    color: var(--muted);
+}
+
+.section-description {
+    max-width: 760px;
+    margin-bottom: 30px;
+    color: var(--muted);
+}
+
+/* Короткі відомості про серіал */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 36px 0 0;
+}
+
+.fact-item {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--button);
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+
+.fact-item dt {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.fact-item dd {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Картки персонажів */
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.character-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.character-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+/* Ці стилі застосуються після додавання фотографій */
+.character-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.card-content {
+    padding: 26px;
+}
+
+.actor-name {
+    margin-bottom: 18px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.card-content p:last-child {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+/* Таблиця сезонів */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+}
+
+.seasons-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.seasons-table caption {
+    padding: 18px 24px;
+    color: var(--muted);
+    font-size: 15px;
+    text-align: left;
+}
+
+.seasons-table th,
+.seasons-table td {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.seasons-table thead {
+    background-color: #30202b;
+    color: #ffffff;
+}
+
+.seasons-table tbody th {
+    color: var(--accent);
+}
+
+.seasons-table tbody tr:nth-child(even) {
+    background-color: #20232d;
+}
+
+.seasons-table tbody tr:hover {
+    background-color: #2b2e3b;
+}
+
+.seasons-table tfoot {
+    background-color: #30202b;
+    font-weight: 700;
+}
+
+.seasons-table tfoot th,
+.seasons-table tfoot td {
+    border-bottom: 0;
+}
+
+/* Джерела */
+.sources-list {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.sources-list li {
+    margin-bottom: 16px;
+    padding-left: 6px;
+}
+
+.sources-list li::marker {
+    color: var(--accent);
+}
+
+/* Нижня частина сторінки */
+.site-footer {
+    padding: 36px 0;
+    border-top: 1px solid var(--border);
+    background-color: #0c0d12;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content p {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.back-to-top {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px;
+    font-weight: 700;
+}
+
+/* Адаптація для планшетів */
+@media (max-width: 900px) {
+    html {
+        scroll-padding-top: 150px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 16px 0;
+    }
+
+    .facts,
+    .character-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 80px 0 90px;
+    }
+}
+
+/* Адаптація для телефонів */
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 20px;
+    }
+
+    .site-header {
+        position: static;
+    }
+
+    .nav-list {
+        gap: 4px 18px;
+    }
+
+    .nav-list a {
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding: 60px 0 70px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .section {
+        padding: 54px 0;
+    }
+
+    .facts {
+        gap: 12px;
+    }
+
+    .fact-item {
+        padding: 18px 14px;
+    }
+
+    .fact-item dd {
+        font-size: 21px;
+    }
+
+    .character-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card-content {
+        padding: 22px;
+    }
+
+    .seasons-table th,
+    .seasons-table td {
+        padding: 14px 10px;
+        font-size: 14px;
+    }
+
+    .seasons-table caption {
+        padding: 16px 10px;
+    }
+}
+
+/* Врахування налаштування зменшеного руху */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .button,
+    .character-card {
+        transition: none;
+    }
+
+    .button:hover,
+    .character-card:hover {
+        transform: none;
+    }
+}
